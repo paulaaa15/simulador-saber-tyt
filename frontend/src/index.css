@@ -1,0 +1,90 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* Paleta sobria e institucional */
+@theme {
+  --color-tinta: #1b2a41;
+  --color-tinta-2: #24364f;
+  --color-pizarra: #324a5f;
+  --color-petroleo: #2c7a7b;
+  --color-petroleo-claro: #e3f0ef;
+  --color-arena: #f5f1ea;
+  --color-arena-2: #ece6dc;
+  --color-ambar: #c98a2b;
+  --color-ambar-claro: #f8ecd8;
+  --color-terracota: #b4533c;
+  --color-terracota-claro: #f6e3de;
+  --color-borde: #e4e0d8;
+  --color-texto: #1f2733;
+  --color-suave: #6b7280;
+
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --shadow-capa: 0 1px 0 rgba(27, 42, 65, 0.04), 0 2px 6px rgba(27, 42, 65, 0.05), 0 12px 28px -12px rgba(27, 42, 65, 0.18);
+  --shadow-capa-alta: 0 1px 0 rgba(27, 42, 65, 0.05), 0 6px 14px rgba(27, 42, 65, 0.08), 0 28px 48px -20px rgba(27, 42, 65, 0.35);
+}
+
+html {
+  font-family: var(--font-sans);
+  color: var(--color-texto);
+  background: var(--color-arena);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100dvh;
+}
+
+h1, h2, h3, .titulo {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
+}
+
+.cifra {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Textura sutil del fondo */
+.fondo-papel {
+  background-color: var(--color-arena);
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(44, 122, 123, 0.07), transparent 40%),
+    radial-gradient(circle at 100% 30%, rgba(201, 138, 43, 0.06), transparent 35%);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-petroleo);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: rgba(44, 122, 123, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes emerger {
+  from { opacity: 0; transform: translate(-50%, -48%) scale(0.97); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+.group:hover .hover-brillo,
+*:hover > .hover-brillo {
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}

@@ -1,0 +1,29 @@
+# Secretos y datos locales (NO subir)
+.env
+*.env
+!.env.example
+backend/.env
+*.sql
+*.sql.gz
+backend/db.sqlite3
+
+# Entornos y dependencias
+venv/
+.venv/
+env/
+node_modules/
+__pycache__/
+*.pyc
+
+# Compilados
+frontend/dist/
+.vercel/
+
+# Sistema
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Documentación local
+README.md

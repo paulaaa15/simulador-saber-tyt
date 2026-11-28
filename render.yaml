@@ -1,0 +1,32 @@
+# Alternativa a Vercel (solo si Vercel no admite la conexión): un único servicio web en Render.
+services:
+  - type: web
+    name: simulador-saber-tyt
+    runtime: python
+    plan: free
+    buildCommand: >-
+      pip install -r requirements.txt &&
+      cd frontend && npm ci && npm run build && cd .. &&
+      cd backend && python manage.py collectstatic --noinput
+    startCommand: cd backend && gunicorn config.wsgi --bind 0.0.0.0:$PORT
+    envVars:
+      - key: DEBUG
+        value: "false"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_HOSTS
+        value: .onrender.com
+      - key: CSRF_TRUSTED_ORIGINS
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "3306"
+      - key: DB_SSL
+        value: "true"
