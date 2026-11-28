@@ -170,7 +170,8 @@ def salud(request):
                 version = c.fetchone()[0]
                 c.execute("SHOW SESSION STATUS LIKE 'Ssl_cipher'")
                 fila = c.fetchone()
-                tls = bool(fila and fila[1])
+                socket = getattr(connection.connection, "_sock", None)
+                tls = bool(fila and fila[1]) or hasattr(socket, "cipher")
         return Response({
             "estado": "ok", "base_de_datos": "conectada", "motor": connection.vendor,
             "version_servidor": version, "tls": tls, "hora_servidor": timezone.now(),
